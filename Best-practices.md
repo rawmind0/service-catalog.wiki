@@ -2,6 +2,8 @@
 
 Lets start with a simple example of a web service with a db for persistence. 
 
+### Definition
+
 * docker-compose.yml
 ```
 version: '2'
@@ -61,7 +63,9 @@ services:
     retain_ip: true
 ```
 
-## Recommendations
+## Improvements
+
+Lets see improvements points and recommended practices.
 
 ### Use concrete images versions 
 
@@ -325,6 +329,10 @@ Logic: if we set db_link variable, we configure our service to connect with an e
 ```
 
 ## Final package 
+
+This is the final package definition with all improvements applied. 
+
+### Definition
 
 * docker-compose.yml.tpl
 ```
