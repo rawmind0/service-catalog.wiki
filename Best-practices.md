@@ -130,6 +130,7 @@ db service
 ```
 
 ** Add questions to rancher-compose
+```
     - variable: db_name
       description: "db name to connect"
       label: "Db Name"
