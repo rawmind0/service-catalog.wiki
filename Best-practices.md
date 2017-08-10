@@ -63,7 +63,7 @@ services:
     retain_ip: true
 ```
 
-## Improvements
+## Improving package
 
 Lets see package improvements points and recommended practices.
 
