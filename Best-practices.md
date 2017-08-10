@@ -2,7 +2,7 @@
 
 Lets start with a simple example of a web service with a db for persistence. 
 
-- Simplest initial package:
+* Simplest initial package:
 
 docker-compose.yml
 ```
@@ -31,7 +31,7 @@ services:
       DB_PASS: pass
 ```
 
-Note: DB_HOST could be static value. db link is the variable part.
+**Note:** DB_HOST could be static value. db link is the variable part.
 
 rancher-compose.yml
 ```
@@ -69,7 +69,7 @@ services:
 
 Packages has to be easy reproducible and latest isn't. Use a concrete version for every single service. Control package version with package version.
 
-Use ```image: <web_image>:<web_version>``` and ```image: <db_image>:<db_version>```
+  * Concrete images ```image: <web_image>:<web_version>``` and ```image: <db_image>:<db_version>```
 
 * Use healthchecks
 
@@ -77,7 +77,7 @@ Tcp and http healtchecks are available.
 When you start a service with healthcheck, service has an additional state that is ```Initializing```, that is the time between you start the container until service is started. Once healthcheck return ok, service state transition from ```Initializing``` to ```Started```.
 
 
-** http health check for web service. Needs 2XX or 3XX response code.
+  * http health check for web service. Needs 2XX or 3XX response code.
 ```
     health_check:
       port: 80
@@ -90,7 +90,7 @@ When you start a service with healthcheck, service has an additional state that 
       reinitializing_timeout: 60000
 ``` 
 
-** tcp health check, for db service
+  * tcp health check, for db service
 ```
     health_check:
       healthy_threshold: 2
@@ -103,14 +103,15 @@ When you start a service with healthcheck, service has an additional state that 
       reinitializing_timeout: 60000
 ```
 
-*Note: If your service take mora than 60 seconds to start, adjust accordingly ```initializing_timeout (ms)``` and ```reinitializing_timeout (ms)``` in healtcheck parameters.
+**Note:** If your service take mora than 60 seconds to start, adjust accordingly ```initializing_timeout (ms)``` and ```reinitializing_timeout (ms)``` in healtcheck parameters.
 
 * Use variables with default values 
 
 To provide versatility, don't hardcode variables value. Use catalog questions with default values instead.
 
-** Map catalog question values to docker-compose
-web service
+  * Map catalog question values to docker-compose
+
+    * web service
 ```
     environment:
       DB_HOST: db
@@ -120,7 +121,7 @@ web service
       DB_PASS: ${db_pass}
 ```
 
-db service
+    * db service
 ```
     environment:
       DB_PORT: ${db_port}
@@ -129,7 +130,7 @@ db service
       DB_PASS: ${db_pass}
 ```
 
-** Add questions to rancher-compose
+  * Add questions to rancher-compose
 ```
     - variable: db_name
       description: "db name to connect"
@@ -155,7 +156,7 @@ db service
 
 Instead of exposing port directly from the service docker, use lb.
 
-** Add lb service
+  * Add lb service
 ```
   lb:
     image: rancher/lb-service-haproxy:v0.6.4
@@ -164,7 +165,7 @@ Instead of exposing port directly from the service docker, use lb.
       - ${db_port}:${db_port}/tcp
 ```
 
-** Configure lb service
+  * Configure lb service
 
 ```
   lb:
@@ -197,7 +198,7 @@ Instead of exposing port directly from the service docker, use lb.
 
 Do you really need to expose db port?? Probably not....  
 
-** Redefine lb service
+  * Redefine lb service
 ```
   lb:
     image: rancher/lb-service-haproxy:v0.6.4
@@ -205,7 +206,7 @@ Do you really need to expose db port?? Probably not....
       - ${web_port}:${web_port}/tcp
 ```
 
-** Reconfigure lb service
+  * Reconfigure lb service
 ```
   lb:
     scale: 1
@@ -233,19 +234,19 @@ Do you really need to expose db port?? Probably not....
 Depending of the service, may need volumes to manage persistence properly. 
 Package would be more versatile if you could choose different drivers for service volumes.
 
-** Volume for web data
+  * Volume for web data
 ```
     volumes:
       - web_data:<PATH>
 ```
 
-** Volume for db data
+  * Volume for db data
 ```
     volumes:
       - db_data:<PATH>
 ```
 
-** Volumes definition with selectable driver
+  * Volumes definition with selectable driver
 ```
 volumes:
   web_data:
@@ -255,11 +256,11 @@ volumes:
     per_container: true
 ```
 
-Note: By default, a volume will be shared between all service instances that use it. All hosts needs access.
+**Note:** By default, a volume will be shared between all service instances that use it. All hosts needs access.
 If every service instance needs its own volume, use volume param ```per_container: true```. 
 
 
-** Add volume driver question. 
+  * Add volume driver question. 
 ```
     - variable: volume_driver
       description: "Volume driver to use with this service"
@@ -274,7 +275,7 @@ If every service instance needs its own volume, use volume param ```per_containe
         - rancher-ebs
 ```
 
-Note: Recommended enum type to avoid typo.
+**Note:** Recommended enum type to avoid typo.
 
 * Use go templating 
 
@@ -285,9 +286,9 @@ Reuse already created db packages and link service, instead of deploying db serv
 
 Logic: if we set db_link variable, we configure our service to connect with an external db. If not, we deploy an internal database service and its volume.
 
-** Rename ```docker-compose.yml``` to ```docker-compose.yml.tpl```
+  * Rename ```docker-compose.yml``` to ```docker-compose.yml.tpl```
 
-** Add go templating logic for services
+  * Add go templating logic for services
 ```
 {{- if ne .Values.db_link ""}}
     external_links:
@@ -307,7 +308,7 @@ Logic: if we set db_link variable, we configure our service to connect with an e
 {{- end}}
 ```
 
-** Add go templating logic for db volume
+  * Add go templating logic for db volume
 ```
 {{- if eq .Values.db_link ""}} 
   db_data:
@@ -316,7 +317,7 @@ Logic: if we set db_link variable, we configure our service to connect with an e
 {{- end}}
 ```
 
-** Add db link question
+  * Add db link question
 ```
     - variable: "db_link"
       description: |
