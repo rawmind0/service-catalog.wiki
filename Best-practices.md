@@ -69,7 +69,7 @@ services:
 
 Packages has to be easy reproducible and latest isn't. Use a concrete version for every single service. Control package version with package version.
 
-    * Concrete images ```image: <web_image>:<web_version>``` and ```image: <db_image>:<db_version>```
+* * Concrete images ```image: <web_image>:<web_version>``` and ```image: <db_image>:<db_version>```
 
 * Use healthchecks
 
