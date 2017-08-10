@@ -65,13 +65,13 @@ services:
 
 ## Best practices
 
-* Use concrete images versions 
+### Use concrete images versions 
 
 Packages has to be easy reproducible and latest isn't. Use a concrete version for every single service. Control package version with package version.
 
-  * Concrete images ```image: <web_image>:<web_version>``` and ```image: <db_image>:<db_version>```
+* Concrete images ```image: <web_image>:<web_version>``` and ```image: <db_image>:<db_version>```
 
-* Use healthchecks
+### Use healthchecks
 
 Tcp and http healtchecks are available. 
 When you start a service with healthcheck, service has an additional state that is ```Initializing```, that is the time between you start the container until service is started. Once healthcheck return ok, service state transition from ```Initializing``` to ```Started```.
