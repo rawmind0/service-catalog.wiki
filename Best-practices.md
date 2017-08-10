@@ -77,7 +77,7 @@ Tcp and http healtchecks are available.
 When you start a service with healthcheck, service has an additional state that is ```Initializing```, that is the time between you start the container until service is started. Once healthcheck return ok, service state transition from ```Initializing``` to ```Started```.
 
 
-**http health check for web service. Needs 2XX or 3XX response code.
+** http health check for web service. Needs 2XX or 3XX response code.
 ```
     health_check:
       port: 80
@@ -90,7 +90,7 @@ When you start a service with healthcheck, service has an additional state that 
       reinitializing_timeout: 60000
 ``` 
 
-**tcp health check, for db service
+** tcp health check, for db service
 ```
     health_check:
       healthy_threshold: 2
@@ -192,7 +192,7 @@ Instead of exposing port directly from the service docker, use lb.
       reinitializing_timeout: 60000
 ```
 
-- Expose just needed ports
+* Expose just needed ports
 
 Do you really need to expose db port?? Probably not....  
 
@@ -232,13 +232,13 @@ Do you really need to expose db port?? Probably not....
 Depending of the service, may need volumes to manage persistence properly. 
 Package would be more versatile if you could choose different drivers for service volumes.
 
-**Volume for web data
+** Volume for web data
 ```
     volumes:
       - web_data:<PATH>
 ```
 
-**Volume for db data
+** Volume for db data
 ```
     volumes:
       - db_data:<PATH>
@@ -275,7 +275,7 @@ If every service instance needs its own volume, use volume param ```per_containe
 
 Note: Recommended enum type to avoid typo.
 
-- Use go templating 
+* Use go templating 
 
 Latests catalog version permits to use go templating in docker-compose.yml to allow dynamism in catalog packages. 
 
@@ -284,9 +284,9 @@ Reuse already created db packages and link service, instead of deploying db serv
 
 Logic: if we set db_link variable, we configure our service to connect with an external db. If not, we deploy an internal database service and its volume.
 
-**Rename ```docker-compose.yml``` to ```docker-compose.yml.tpl```
+** Rename ```docker-compose.yml``` to ```docker-compose.yml.tpl```
 
-**Add go templating logic for services
+** Add go templating logic for services
 ```
 {{- if ne .Values.db_link ""}}
     external_links:
@@ -306,7 +306,7 @@ Logic: if we set db_link variable, we configure our service to connect with an e
 {{- end}}
 ```
 
-**Add go templating logic for db volume
+** Add go templating logic for db volume
 ```
 {{- if eq .Values.db_link ""}} 
   db_data:
