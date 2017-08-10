@@ -61,19 +61,20 @@ services:
     retain_ip: true
 ```
 
-## Best practices
+## Recommendations
 
 ### Use concrete images versions 
 
 Packages has to be easy reproducible and latest isn't. Use a concrete version for every single service. Control package version with package version.
 
-* Set images ```image: <web_image>:<web_version>``` and ```image: <db_image>:<db_version>```
+* Set web image ```image: <web_image>:<web_version>``` 
+
+* Set db image ```image: <db_image>:<db_version>```
 
 ### Use healthchecks
 
 Tcp and http healtchecks are available. 
 When you start a service with healthcheck, service has an additional state that is ```Initializing```, that is the time between you start the container until service is started. Once healthcheck return ok, service state transition from ```Initializing``` to ```Started```.
-
 
 * http health check for web service. Needs 2XX or 3XX response code.
 ```
@@ -107,9 +108,7 @@ When you start a service with healthcheck, service has an additional state that 
 
 To provide versatility, don't hardcode variables value. Use catalog questions with default values instead.
 
-* Map catalog question values to docker-compose
-
-web service
+* Map catalog question values to web service
 ```
     environment:
       DB_HOST: db
@@ -119,7 +118,7 @@ web service
       DB_PASS: ${db_pass}
 ```
 
-db service
+* Map catalog question values to db service
 ```
     environment:
       DB_PORT: ${db_port}
@@ -231,19 +230,19 @@ Do you really need to expose db port?? Probably not....
 Depending of the service, may need volumes to manage persistence properly. 
 Package would be more versatile if you could choose different drivers for service volumes.
 
-* Volume for web data
+* Add volume for web data
 ```
     volumes:
       - web_data:<PATH>
 ```
 
-* Volume for db data
+* Add volume for db data
 ```
     volumes:
       - db_data:<PATH>
 ```
 
-* Volumes definition with selectable driver
+* Add volumes definition with selectable driver
 ```
 volumes:
   web_data:
