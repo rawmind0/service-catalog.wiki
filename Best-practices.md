@@ -65,7 +65,7 @@ services:
 
 ## Improvements
 
-Lets see improvements points and recommended practices.
+Lets see package improvements points and recommended practices.
 
 ### Use concrete images versions 
 
