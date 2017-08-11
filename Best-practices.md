@@ -1,3 +1,9 @@
+## Purpose 
+
+Some packages aren't build in the most efficient way to take profit of all rancher catalog features. 
+
+This document is intended to be a guide to build a community catalog following best practices. It start showing a basic initial package and will guide on how to improve it adding recommended practices. 
+
 ## Initial package 
 
 Lets start with a simple example of a web service with a db for persistence. 
